@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1dbf73">
+<title>Delete Account | Learn Booth AI</title>
+<style>
+:root{--green:#159b5c;--ink:#173b2b;--muted:#64748b;--line:#d8e2ec;--bg:#f4fcf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#1dbf73,#159b5c);color:white;padding:38px 18px}
+.hero,main{max-width:720px;margin:auto}h1{font-size:clamp(1.8rem,5vw,2.5rem);margin:0 0 8px}
+main{padding:28px 16px 60px}.panel{background:white;border:1px solid #e2eee7;border-radius:18px;padding:24px;margin:16px 0;box-shadow:0 6px 24px #173b2b0a}
+label{display:block;font-weight:600;margin:14px 0 6px}input{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit}
+button{width:100%;border:0;border-radius:999px;background:var(--green);color:white;font:600 1rem inherit;padding:15px;margin-top:18px;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}.danger{background:#b42318}.muted{color:var(--muted);font-size:.92rem}
+#status{display:none;padding:12px 14px;border-radius:10px;margin-top:16px;overflow-wrap:anywhere}
+#status.show{display:block}#status.error{background:#fff1f0;color:#912018}#status.success{background:#effaf3;color:#176b3a}
+ul{padding-left:22px}a{color:var(--green)}
+</style>
+</head>
+<body>
+<header><div class="hero"><h1>Delete your Learn Booth AI account</h1><p>Submit an authenticated request to permanently delete your account.</p></div></header>
+<main>
+<div class="panel">
+<h2>Before you continue</h2>
+<p>Account deletion is permanent. The current deletion service removes your student profile and registered push-notification token from the documented database tables, then deletes your Supabase Authentication account. After the service confirms success, the app's configured local data and scheduled notifications are cleared when the app performs its deletion flow.</p>
+<p>The documented implementation does not establish deletion of every possible database record, Storage object, backup, or information already processed by independent AI providers.</p>
+<p>To protect your account, you must sign in with your email and password again. The backend requires a recent password-authentication event.</p>
+</div>
+<div class="panel">
+<h2>Request account deletion</h2>
+<form id="deleteForm">
+<label for="email">Account email</label>
+<input id="email" type="email" autocomplete="username" required>
+<label for="password">Account password</label>
+<input id="password" type="password" autocomplete="current-password" required>
+<label for="confirm">Type DELETE to confirm</label>
+<input id="confirm" type="text" autocomplete="off" required pattern="DELETE" title="Type DELETE exactly">
+<button id="submit" class="danger" type="submit">Permanently delete account</button>
+</form>
+<div id="status" role="status" aria-live="polite"></div>
+<p class="muted">If this page cannot complete the request, use the Delete Account option in the app under Privacy &amp; Security, or email <a href="mailto:support.usmantechlabs@gmail.com">support.usmantechlabs@gmail.com</a>.</p>
+</div>
+<div class="panel">
+<h2>What happens</h2>
+<ul>
+<li>Your email and password are used to reauthenticate with Supabase.</li>
+<li>A fresh access token is sent to the Learn Booth AI account-deletion backend.</li>
+<li>The backend performs the deletion operation described above.</li>
+<li>On success, this page confirms that the backend accepted and completed the deletion request.</li>
+</ul>
+<p><a href="./privacy-policy.html">Read the Privacy Policy</a></p>
+</div>
+</main>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const SUPABASE_URL = 'https://ufdqpvpgpwrfzeqynrzi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_33IKcnxOKZ-zaxv8jQcwLg_gpaF3f4t';
+const DELETE_ENDPOINT = 'https://learn-booth-ai-api.shinestarusmanshabbir4014.workers.dev/api/account/delete';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+});
+const form = document.querySelector('#deleteForm');
+const button = document.querySelector('#submit');
+const statusBox = document.querySelector('#status');
+
+function showStatus(message, kind) {
+  statusBox.textContent = message;
+  statusBox.className = `show ${kind}`;
+}
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (document.querySelector('#confirm').value !== 'DELETE') {
+    showStatus('Please type DELETE exactly to confirm.', 'error');
+    return;
+  }
+  button.disabled = true;
+  button.textContent = 'Processing…';
+  statusBox.className = '';
+  let signedIn = false;
+  try {
+    const email = document.querySelector('#email').value.trim();
+    const password = document.querySelector('#password').value;
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw new Error(error.message);
+    signedIn = true;
+    const accessToken = data.session?.access_token;
+    if (!accessToken) throw new Error('Authentication succeeded but no access token was returned.');
+
+    const response = await fetch(DELETE_ENDPOINT, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${accessToken}` }
+    });
+    const responseText = await response.text();
+    let payload = {};
+    try { payload = responseText ? JSON.parse(responseText) : {}; } catch {}
+    if (!response.ok) {
+      const detail = payload.message || payload.error || responseText || `HTTP ${response.status}`;
+      throw new Error(`The deletion service did not complete the request: ${detail}`);
+    }
+    await supabase.auth.signOut();
+    showStatus('The deletion service reported success. Your Learn Booth AI account has been deleted. If you still have the app installed, remove any remaining local app data by uninstalling it or clearing its storage.', 'success');
+    form.reset();
+  } catch (error) {
+    if (signedIn) { try { await supabase.auth.signOut(); } catch {} }
+    const message = error instanceof TypeError
+      ? 'Could not reach the deletion service. This may be a network or browser CORS configuration issue. Please use Delete Account inside the app or contact support.'
+      : (error?.message || 'The request could not be completed. Please try again or contact support.');
+    showStatus(message, 'error');
+  } finally {
+    button.disabled = false;
+    button.textContent = 'Permanently delete account';
+  }
+});
+</script>
+</body></html>

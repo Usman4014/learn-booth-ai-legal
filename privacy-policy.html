@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1dbf73">
+<title>Privacy Policy | Learn Booth AI</title>
+<style>
+:root{color-scheme:light;--green:#159b5c;--ink:#173b2b;--muted:#52665b;--line:#e2eee7;--bg:#f4fcf7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(135deg,#1dbf73,#159b5c);color:white;padding:48px 20px}
+.hero,main{max-width:900px;margin:auto}.eyebrow{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.5rem 0}header p{margin:.5rem 0 0;max-width:650px}
+main{padding:28px 18px 60px}.updated{color:var(--muted);font-size:.92rem}
+article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;margin:18px 0;box-shadow:0 5px 20px #173b2b08}
+h2{font-size:1.25rem;margin:0 0 10px}p{margin:8px 0}ul{padding-left:22px;margin:8px 0}
+a{color:var(--green);overflow-wrap:anywhere}footer{text-align:center;color:var(--muted);padding:20px}
+.notice{border-left:4px solid #1dbf73;padding:12px 16px;background:#f0fbf4;border-radius:8px}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">Learn Booth AI</div><h1>Privacy Policy</h1><p>How Learn Booth AI handles information when you use the app.</p></div></header>
+<main>
+<p class="updated">Effective date: 26 November 2026</p>
+<p>This Privacy Policy describes the information handling practices currently documented for Learn Booth AI, an educational application published by Usman Tech Labs. Please read it before using the app.</p>
+
+<article><h2>1. Information you provide</h2>
+<ul>
+<li><strong>Account information:</strong> email address, password credentials handled by Supabase Authentication, and profile details you provide, such as your name and learning/onboarding information.</li>
+<li><strong>Learning content:</strong> questions and messages you submit to AI Tutor, images you attach to questions, and topics, text or PDF-derived content you submit to generate notes or quizzes.</li>
+<li><strong>Learning activity:</strong> quiz definitions, quiz attempts and results, and learning activity used by the app's progress and learning-gap features.</li>
+<li><strong>Planner and app preferences:</strong> study tasks, plans, goals, notification preferences and in-app notification history.</li>
+<li><strong>Device notification token:</strong> a Firebase Cloud Messaging device token associated with your account so the app's push-notification functionality can address your device.</li>
+</ul></article>
+
+<article><h2>2. Where information is stored</h2>
+<ul>
+<li><strong>Supabase:</strong> account identity and authentication are handled by Supabase. Student profile and onboarding information is stored in the Supabase database.</li>
+<li><strong>Your device:</strong> AI Tutor conversation history and related local image files, generated notes, quiz definitions and results, study planner information, and notification preferences/history are stored locally using the app's local storage.</li>
+<li><strong>Backend services:</strong> the Learn Booth AI Cloudflare Worker processes authenticated requests and coordinates AI features. Device notification tokens are stored in the backend database.</li>
+</ul>
+<p>Local-only information may remain on your device until you remove it through available app controls, clear the app's data, or uninstall the app. Device backups or operating-system behavior may affect copies outside the app's direct control.</p></article>
+
+<article><h2>3. AI features and third-party processing</h2>
+<p>When you use AI Tutor, AI Notes, AI Quiz or Learning Gap Analysis, relevant content you submit or choose to process (which may include text, image content, PDF-derived text, conversation context or quiz-attempt information) is sent to our Cloudflare Worker so it can generate the requested result.</p>
+<p>The backend uses an AI-provider fallback sequence that may include Groq, Cloudflare Workers AI, Google Gemini and OpenRouter. The provider used can depend on availability and routing. Those providers process the information needed to return the AI response under their own terms and privacy practices. We do not make a blanket claim here about their independent retention or training practices; please review the relevant provider policies.</p>
+<p>Do not submit passwords, highly sensitive personal information, or information you do not have permission to share in AI prompts or uploaded material.</p></article>
+
+<article><h2>4. Notifications</h2>
+<p>The app uses Firebase Cloud Messaging for remote push notifications and local notification functionality for reminders. A device token may be associated with your account for push delivery. Study reminders and notification preferences are handled by the app's local functionality as documented in the current implementation.</p></article>
+
+<article><h2>5. Why information is used</h2>
+<p>Information is used to create and manage your account, provide learning and AI features you request, save your profile and learning progress, support study planning and reminders, deliver notifications, and maintain the operation and security of the service.</p></article>
+
+<article><h2>6. Security</h2>
+<p>The app uses Supabase authentication and a Cloudflare Worker backend. Backend credentials for AI providers and privileged administrative operations are intended to remain server-side. No method of electronic storage or transmission can be guaranteed to be completely secure.</p></article>
+
+<article><h2>7. Retention and deletion</h2>
+<p>We do not state a fixed retention period in this policy because a complete retention schedule for all app, backend, provider and device data has not been established in the reviewed project documentation.</p>
+<p>You can initiate account deletion from the app's Privacy &amp; Security settings or through the <a href="./account-deletion.html">Account Deletion page</a>. The current deletion backend explicitly removes the account's rows from the <code>student_profiles</code> and <code>device_tokens</code> tables and then attempts to delete the Supabase Authentication user. The app also clears its configured local data and scheduled local notifications after a successful deletion response.</p>
+<p>This documented deletion flow does not establish deletion of every possible database table, Storage object, backup, or information already processed independently by third-party AI providers. If you need clarification about a deletion request, contact us using the address below.</p></article>
+
+<article><h2>8. Children's privacy</h2>
+<p>Learn Booth AI is designed for students. The current project materials do not establish a complete age-assurance process or a child-specific privacy compliance program. If you are a parent or guardian with a privacy concern, please contact us. Do not use the app to submit a child's sensitive personal information unless you are authorized to do so.</p></article>
+
+<article><h2>9. Changes to this policy</h2>
+<p>We may update this policy as the app's features and data practices change. The effective date at the top indicates the latest revision published on this page.</p></article>
+
+<article><h2>10. Contact</h2>
+<p>For privacy questions or account-deletion assistance, contact <a href="mailto:support.usmantechlabs@gmail.com">support.usmantechlabs@gmail.com</a>.</p>
+<div class="notice"><strong>Publisher:</strong> Usman Tech Labs<br><strong>App:</strong> Learn Booth AI</div>
+</article>
+</main>
+<footer>© 2026 Usman Tech Labs · Learn Booth AI</footer>
+</body></html>
